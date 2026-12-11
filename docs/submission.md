@@ -80,8 +80,9 @@ learning nothing about the visitor's film or shortlist.
 HTML, CSS, JavaScript (ES modules), JSON Schema, Neuro SAN agent-network data model, the
 agentic-web reference browser runtime, GitHub Pages.
 
-## Screenshots to take (3)
+## Screenshots
 
-1. The table with one open festival marked *Eligible · open* and DMZ Docs marked *Not eligible (genre)*.
-2. The chat answering "Does my film qualify for Busan?" with the rule-by-rule answer.
-3. `agent-manifest.json` or `shortlist.network.json` open in the browser next to the page, to show the published contract.
+- `docs/screenshot-1-table.png` — the calendar with the verdicts for a 24-minute drama: Busan and Jeonju *Eligible · open*, Clermont-Ferrand *Rules met · call closed*, Bucheon *Eligible · not announced yet*, DMZ Docs *Not eligible (genre)*.
+- `docs/screenshot-2-checklist.png` — a festival on the shortlist with its checklist, built from that festival's own published materials, fee and dates.
+
+A third screenshot still to take: the chat answering "does my film qualify for Busan?" rule by rule. It needs an LLM key in ⚙ AI model settings first.

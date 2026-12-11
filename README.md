@@ -106,6 +106,7 @@ runtime/                   the agentify-website skill's browser runtime, unchang
 tests/                     Node tests: network, registry, two agents, all six actions, bridge
 docs/submission.md         the Devpost description
 docs/video-script.md       the two-minute demo script
+docs/screenshot-*.png      two screenshots of the live page
 ```
 
 ## Run it
