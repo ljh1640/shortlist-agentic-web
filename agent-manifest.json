@@ -1,0 +1,83 @@
+{
+  "brand": "Shortlist",
+  "networks": [
+    {
+      "name": "shortlist",
+      "front_man": "festival_planner",
+      "hocon": "./shortlist.network.json",
+      "description": "I plan a short film's festival season: which festivals are still open, whether your cut qualifies, what each entry needs.",
+      "tags": [
+        "agentified-website",
+        "film-festivals",
+        "open-calendar"
+      ],
+      "sample_queries": [
+        "Which festivals are still open for a 24-minute drama?",
+        "Does my film qualify for the Busan International Short Film Festival?",
+        "Build the entry checklist for the Jeonju Korean Short Competition.",
+        "Put both of those on my shortlist and tell me what closes first.",
+        "Can you submit my film to Clermont-Ferrand for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shortlist",
+    "front_man": "festival_planner",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5c4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shortlist",
+        "front_man": "festival_planner",
+        "aliases": [
+          "shortlist",
+          "festival_planner"
+        ],
+        "url": "shortlist"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "list_open_festivals",
+      "check_eligibility",
+      "build_submission_checklist",
+      "add_to_shortlist",
+      "remove_from_shortlist"
+    ]
+  }
+}

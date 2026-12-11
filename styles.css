@@ -1,0 +1,253 @@
+:root {
+  --ink: #16211d;
+  --ink-soft: #4b5b54;
+  --paper: #f7f5ef;
+  --panel: #ffffff;
+  --line: #dcd8cb;
+  --accent: #1f5c4a;
+  --accent-soft: #e6efe9;
+  --warn: #8a4b1f;
+  --warn-soft: #f7ece2;
+  --stop: #7c2b32;
+  --stop-soft: #f6e6e7;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { width: min(1080px, 92vw); margin: 0 auto; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem; top: 1rem;
+  background: var(--panel);
+  padding: .5rem .75rem;
+  border-radius: var(--radius);
+  z-index: 20;
+}
+
+.masthead {
+  background:
+    radial-gradient(1200px 380px at 12% -40%, #2c7a61 0%, transparent 60%),
+    linear-gradient(180deg, #10382e 0%, #163f34 60%, #1b4a3c 100%);
+  color: #f2f6f2;
+  padding: 3.5rem 0 2.75rem;
+  border-bottom: 4px solid #0d2b23;
+}
+.brand {
+  margin: 0 0 .6rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  font-size: .78rem;
+  color: #b9d6c7;
+}
+.masthead h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4.2vw, 2.9rem);
+  line-height: 1.15;
+  margin: 0 0 .9rem;
+  max-width: 22ch;
+}
+.tagline { max-width: 62ch; color: #d6e4dc; margin: 0 0 1rem; }
+.today {
+  display: inline-block;
+  margin: 0;
+  padding: .35rem .7rem;
+  border: 1px solid #2f6353;
+  border-radius: 999px;
+  font-size: .86rem;
+  color: #cfe3d8;
+  background: rgba(0, 0, 0, .18);
+}
+
+main { padding: 2.25rem 0 4rem; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem 1.6rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 0 rgba(22, 33, 29, .04);
+}
+.panel h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.3rem;
+  margin: 0 0 .35rem;
+}
+.panel-note, .hint, .count {
+  color: var(--ink-soft);
+  font-size: .92rem;
+  margin: .1rem 0 1rem;
+}
+.count { margin-bottom: .9rem; }
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: .9rem 1.1rem;
+  align-items: end;
+}
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  font-size: .84rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.fields input,
+.fields select {
+  font: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  padding: .5rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.fields input:focus,
+.fields select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.fields .check {
+  flex-direction: row;
+  align-items: center;
+  gap: .5rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .95rem;
+  color: var(--ink);
+  padding-bottom: .5rem;
+}
+
+.table-scroll { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .93rem;
+}
+caption.visually-hidden,
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+thead th {
+  text-align: left;
+  font-size: .74rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  padding: .55rem .6rem;
+  white-space: nowrap;
+}
+tbody td {
+  border-bottom: 1px solid #ece9df;
+  padding: .8rem .6rem;
+  vertical-align: top;
+}
+tbody tr:hover { background: #fbfaf6; }
+.festival-name { display: block; font-weight: 600; }
+.festival-meta { display: block; color: var(--ink-soft); font-size: .82rem; }
+
+.verdict {
+  display: inline-block;
+  padding: .18rem .5rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+.verdict-eligible { background: var(--accent-soft); color: #17493b; }
+.verdict-ineligible { background: var(--stop-soft); color: var(--stop); }
+.verdict-closed { background: var(--warn-soft); color: var(--warn); }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  padding: .42rem .8rem;
+}
+button:hover { filter: brightness(1.08); }
+button.small { font-size: .84rem; padding: .3rem .65rem; }
+button.ghost { background: #fff; color: var(--accent); }
+
+.shortlist { list-style: none; margin: 0 0 .6rem; padding: 0; }
+.shortlist li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid #ece9df;
+}
+.shortlist li span { flex: 1 1 20rem; }
+
+.checklist {
+  margin-top: 1.1rem;
+  padding: 1rem 1.1rem;
+  background: #fbfaf6;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+.checklist h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.checklist ol { margin: .3rem 0 0; padding-left: 1.25rem; }
+.checklist li { margin: .35rem 0; }
+.checklist strong { color: var(--accent); font-weight: 600; }
+
+.assistant {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem 1.6rem;
+  margin-bottom: 1.5rem;
+}
+.assistant h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.3rem;
+  margin: 0 0 .35rem;
+}
+.assistant-note { color: var(--ink-soft); font-size: .88rem; }
+#assistant-status { font-size: .9rem; color: var(--ink-soft); }
+
+.foot {
+  color: var(--ink-soft);
+  font-size: .86rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.foot a { color: var(--accent); }
+.foot code { background: #efede4; padding: .1rem .3rem; border-radius: 4px; }
+
+@media (max-width: 720px) {
+  .masthead { padding: 2.4rem 0 2rem; }
+  .panel, .assistant { padding: 1.1rem 1rem 1.2rem; }
+  thead th:nth-child(4),
+  tbody td:nth-child(4) { display: none; }
+}

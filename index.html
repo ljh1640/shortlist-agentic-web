@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortlist — a festival season planner your agent can use</title>
+<meta name="description" content="Shortlist turns a short film festival calendar into a machine-readable contract, so a filmmaker's agent can plan a submission season and build the checklists.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#festival-table">Skip to the festival table</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="brand">Shortlist</p>
+    <h1>A festival season planner your agent can actually use.</h1>
+    <p class="tagline">
+      Festival deadlines live in human-readable tables, so an assistant has to scrape them and guess.
+      Shortlist publishes the same facts twice: as a page for you, and as a machine-readable contract
+      — an agent network, its tools and its rules — for the agent you send.
+    </p>
+    <p class="today" id="today-line">Today</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" id="film-panel" aria-labelledby="film-heading">
+    <h2 id="film-heading">Your film</h2>
+    <p class="panel-note">The planner compares these facts with each festival's published rules. Change one and the table below changes with it.</p>
+    <div class="fields">
+      <label>Title
+        <input id="film-title" type="text" maxlength="80" autocomplete="off">
+      </label>
+      <label>Running time (minutes)
+        <input id="film-runtime" type="number" min="1" max="600" step="1">
+      </label>
+      <label>Genre
+        <select id="film-genre"></select>
+      </label>
+      <label>Completed (year-month)
+        <input id="film-completed" type="month">
+      </label>
+      <label>Premiere status
+        <select id="film-premiere"></select>
+      </label>
+      <label class="check">
+        <input id="film-ai" type="checkbox">
+        Generative AI used in the making
+      </label>
+    </div>
+  </section>
+
+  <section class="panel" id="filters-panel" aria-labelledby="filters-heading">
+    <h2 id="filters-heading">Find festivals</h2>
+    <div class="fields filters">
+      <label>Search
+        <input id="filter-search" type="search" placeholder="name or city" autocomplete="off">
+      </label>
+      <label>Region
+        <select id="filter-region"></select>
+      </label>
+      <label>Status
+        <select id="filter-status"></select>
+      </label>
+      <label class="check">
+        <input id="filter-fits" type="checkbox">
+        Only festivals this film can enter
+      </label>
+    </div>
+    <p class="count" id="result-count" role="status"></p>
+    <div class="table-scroll">
+      <table id="festival-table">
+        <caption class="visually-hidden">Short film festivals, their deadlines and entry rules</caption>
+        <thead>
+          <tr>
+            <th scope="col">Festival</th>
+            <th scope="col">Deadline</th>
+            <th scope="col">Runtime limit</th>
+            <th scope="col">Premiere</th>
+            <th scope="col">Entry fee</th>
+            <th scope="col">Verdict</th>
+            <th scope="col"><span class="visually-hidden">Shortlist</span></th>
+          </tr>
+        </thead>
+        <tbody id="festival-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="shortlist-panel" aria-labelledby="shortlist-heading">
+    <h2 id="shortlist-heading">Your shortlist</h2>
+    <ul id="shortlist-list" class="shortlist"></ul>
+    <p class="hint" id="shortlist-hint"></p>
+    <div id="checklist-panel" class="checklist" hidden>
+      <h3 id="checklist-title"></h3>
+      <p class="hint" id="checklist-meta"></p>
+      <ol id="checklist-steps"></ol>
+    </div>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Shortlist</h2>
+    <p>Ask which festivals are still open for your cut, whether you qualify, or what a festival needs from you — and let the assistant put a festival on your shortlist and build its checklist.</p>
+    <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. The page itself is static; nothing else leaves your browser.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>
+      Shortlist is an open agentic website built to the
+      <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">Minimum Viable Specification for a Worldwide Agentic Web</a>.
+      Its agent network is public: <code>agent-manifest.json</code> and <code>shortlist.network.json</code>.
+      Festival facts come from each festival's own call for entries; every row carries its source and the date it was checked.
+    </p>
+  </footer>
+</main>
+</body>
+</html>

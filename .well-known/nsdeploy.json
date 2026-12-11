@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shortlist",
+      "front_man": "festival_planner",
+      "aliases": [
+        "shortlist",
+        "festival_planner"
+      ],
+      "url": "shortlist"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
