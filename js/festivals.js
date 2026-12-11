@@ -502,7 +502,11 @@ export function summaryRows(today) {
       days_left: deadline ? daysBetween(today, deadline) : null,
       max_runtime_min: rules.max_runtime_min,
       premiere_required: rules.premiere_required,
-      fee: festival.fee ? `${festival.fee.currency} ${festival.fee.final}` : "not published",
+      fee: !festival.fee
+        ? "not published"
+        : festival.fee.final === 0
+          ? "free"
+          : `${festival.fee.currency} ${festival.fee.final}`,
       rules_from: rules.from_last_edition ? `last edition (${festival.last_edition_rules.edition})` : "current call",
       url: festival.source_url,
     };

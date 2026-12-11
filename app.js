@@ -38,6 +38,14 @@ const STATUS_LABEL = {
   opens_later: "Opens later",
 };
 
+// The same statuses in the middle of a sentence, for a verdict such as "Eligible · open".
+const STATUS_WORD = {
+  open: "open",
+  closed: "closed",
+  not_announced: "not announced yet",
+  opens_later: "opens later",
+};
+
 /**
  * Turn a YYYY-MM-DD date into words a model does not have to work out.
  *
@@ -516,9 +524,9 @@ export class ShortlistApp {
     const verdict = doc.createElement("span");
     verdict.className = `verdict verdict-${row.verdict}`;
     verdict.textContent = {
-      eligible: row.status === "open" ? "Eligible · open" : `Eligible · ${STATUS_LABEL[row.status] || row.status}`,
+      eligible: `Eligible · ${STATUS_WORD[row.status] || row.status}`,
       ineligible: `Not eligible (${row.failed_rules.join(", ")})`,
-      closed: "Eligible rules · call closed",
+      closed: "Rules met · call closed",
     }[row.verdict] || row.verdict;
     verdictCell.append(verdict);
     tr.append(verdictCell);
