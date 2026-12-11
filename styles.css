@@ -219,6 +219,7 @@ button.ghost { background: #fff; color: var(--accent); }
 .checklist h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
 .checklist ol { margin: .3rem 0 0; padding-left: 1.25rem; }
 .checklist li { margin: .35rem 0; }
+.checklist li.same-when { margin-left: 1.1rem; }
 .checklist strong { color: var(--accent); font-weight: 600; }
 
 .assistant {

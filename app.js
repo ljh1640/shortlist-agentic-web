@@ -511,9 +511,10 @@ export class ShortlistApp {
     tr.append(runtimeCell);
 
     const premiereCell = doc.createElement("td");
-    premiereCell.textContent = row.premiere_required === "none" || !row.premiere_required
+    const premiereWord = row.premiere_required === "none" || !row.premiere_required
       ? "none"
       : `${row.premiere_required} premiere`;
+    premiereCell.textContent = premiereWord.charAt(0).toUpperCase() + premiereWord.slice(1);
     tr.append(premiereCell);
 
     const feeCell = doc.createElement("td");
@@ -612,11 +613,18 @@ export class ShortlistApp {
     const steps = doc.getElementById("checklist-steps");
     if (steps) {
       steps.replaceChildren();
+      let previousWhen = null;
       for (const step of checklist.steps) {
         const item = doc.createElement("li");
-        const when = doc.createElement("strong");
-        when.textContent = `${step.when}: `;
-        item.append(when, step.what);
+        if (step.when === previousWhen) {
+          item.className = "same-when";
+          item.append(step.what);
+        } else {
+          const when = doc.createElement("strong");
+          when.textContent = `${step.when}: `;
+          item.append(when, step.what);
+          previousWhen = step.when;
+        }
         steps.append(item);
       }
     }
